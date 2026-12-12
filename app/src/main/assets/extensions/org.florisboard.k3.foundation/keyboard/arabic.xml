@@ -5,8 +5,6 @@
 
     <displays>
         <display keyId="base" display="${base_display}" />
-        <display keyId="base-to-shift" display="ً◌" />
-        <display keyId="shift-to-base" display="أبجد" />
         <display keyId="symbol-1" display="${symbol_1_display}" />
         <display keyId="symbol-2" display="${symbol_2_display}" />
         <display keyId="numeric" display="${numeric_display}" />
@@ -30,8 +28,6 @@
         <import base="cldr" path="45/keys-Zyyy-currency.xml" />
 
         <key id="base" layerId="base" width="1.5" />
-        <key id="base-to-shift" layerId="shift" width="1.5" />
-        <key id="shift-to-base" layerId="base" width="1.5" />
         <key id="numeric" layerId="numeric" />
         <key id="symbol-1" layerId="symbol-1" width="1.5" />
         <key id="symbol-2" layerId="symbol-2" width="1.5" />
@@ -86,7 +82,7 @@
         <key id="mim" output="م" />
         <key id="kaf" output="ك" />
         <key id="ta-marbuta" output="ة" longPressKeyIds="ha" longPressDefaultKeyId="ha" />
-        <key id="hamza" output="ء" />
+        <key id="hamza" output="ء" longPressKeyIds="fatha damma kasra shadda sukun fathatan dammatan kasratan tatweel superscript-alif madda-above" longPressDefaultKeyId="fatha" />
         <key id="za" output="ظ" />
         <key id="tta" output="ط" />
         <key id="dhal" output="ذ" />
@@ -113,7 +109,7 @@
         <key id="ya-hamza" output="ئ" />
         <key id="alif-wasla" output="ٱ" />
         <key id="ar-question" output="؟" />
-        <key id="ar-comma" output="،" />
+        <key id="ar-comma" output="،" width="1.5" longPressKeyIds="ar-question ar-semicolon ar-percent" longPressDefaultKeyId="ar-question" />
         <key id="ar-semicolon" output="؛" />
         <key id="ar-percent" output="٪" />
 
@@ -152,17 +148,10 @@
             <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />
             <row keys="dad sad tha qaf fa ghayn ayn ha kha hha jim" />
             <row keys="shin sin ya ba lam alif ta nun mim kaf ta-marbuta" />
-            <row keys="hamza za tta dhal dal zay ra waw alif-maqsura base-to-shift bksp" />
+            <row keys="hamza za tta dhal dal zay ra waw alif-maqsura ar-comma bksp" />
             <row keys="symbol-1 emoji mic space period enter" />
         </layer>
 
-        <layer id="shift">
-            <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />
-            <row keys="fathatan dammatan kasratan fatha damma kasra shadda sukun tatweel superscript-alif madda-above" />
-            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza alif-wasla ar-question ar-comma ar-semicolon ar-percent" />
-            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza hamza ta-marbuta alif-maqsura shift-to-base bksp" />
-            <row keys="symbol-1 emoji mic space period enter" />
-        </layer>
 
 
         <layer id="symbol-1">
