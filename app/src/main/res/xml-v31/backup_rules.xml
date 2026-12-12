@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <include
+        <!-- «لوحتي»: jetpref_datastore excluded (holds encrypted Gemini key) -->
+        <exclude
             domain="root"
             path="jetpref_datastore"/>
         <include
@@ -12,7 +13,8 @@
             path="floris_user_dictionary"/>
     </cloud-backup>
     <device-transfer>
-        <include
+        <!-- «لوحتي»: jetpref_datastore excluded (holds encrypted Gemini key) -->
+        <exclude
             domain="root"
             path="jetpref_datastore"/>
         <include
