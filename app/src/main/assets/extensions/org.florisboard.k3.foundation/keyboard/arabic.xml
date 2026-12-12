@@ -34,7 +34,6 @@
 
         <key id="bksp" output="@k3:action/backspace" stretch="true" />
         <key id="enter" output="@k3:action/enter" width="1.6" />
-        <key id="lang-switch" output="@fl:action/lawhati_switch_layout" />
         <key id="emoji" output="@fl:action/show_media_panel" />
         <key id="mic" output="@fl:action/lawhati_voice" />
         <key id="ar-num-1" output="١" longPressKeyIds="1" longPressDefaultKeyId="1" />

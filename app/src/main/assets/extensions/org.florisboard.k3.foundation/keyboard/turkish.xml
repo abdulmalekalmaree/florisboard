@@ -28,7 +28,8 @@
 
         <key id="bksp" output="@k3:action/backspace" stretch="true" />
         <key id="enter" output="@k3:action/enter" width="1.6" />
-        <key id="lang-switch" output="@fl:action/lawhati_switch_layout" />
+        <key id="emoji" output="@fl:action/show_media_panel" />
+        <key id="mic" output="@fl:action/lawhati_voice" />
 
         <key id="0" output="0" />
         <key id="1" output="1" />
@@ -137,14 +138,14 @@
             <row keys="q w e r t y u dotless-i o p g-breve u-umlaut" />
             <row keys="a s d f g h j k l s-cedilla i" />
             <row keys="base-to-shift z x c v b n m o-umlaut c-cedilla bksp" />
-            <row keys="symbol-1 comma lang-switch fn-key space period enter" />
+            <row keys="symbol-1 comma emoji mic space period enter" />
         </layer>
 
         <layer id="shift">
             <row keys="Q W E R T Y U I-dotless O P G-breve U-umlaut" />
             <row keys="A S D F G H J K L S-cedilla I-dotted" />
             <row keys="shift-to-base Z X C V B N M O-umlaut C-cedilla bksp" />
-            <row keys="symbol-1 comma lang-switch fn-key space period enter" />
+            <row keys="symbol-1 comma emoji mic space period enter" />
         </layer>
 
 

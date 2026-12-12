@@ -96,7 +96,6 @@ data class QuickActionArrangement(
                 QuickAction.InsertK3Descriptor(ImeActions.LawhatiChat),
                 QuickAction.InsertK3Descriptor(ImeActions.LawhatiImprove),
                 QuickAction.InsertK3Descriptor(ImeActions.LawhatiCorrect),
-                QuickAction.InsertK3Descriptor(ImeActions.LawhatiSwitchLayout),
                 QuickAction.InsertK3Descriptor(ImeActions.ToggleFloatingWindow),
                 QuickAction.InsertK3Descriptor(ImeActions.ToggleResizeMode),
                 QuickAction.InsertK3Descriptor(ImeActions.Undo),

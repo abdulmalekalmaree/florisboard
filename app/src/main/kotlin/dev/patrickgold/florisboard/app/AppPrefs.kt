@@ -812,6 +812,17 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
             "smartbar__action_arrangement" -> {
                 val arrangement = QuickActionJsonConfig.decodeFromString<QuickActionArrangement>(entry.rawValue)
                 var newArrangement = arrangement.migrateToK3Descriptors()
+                // «لوحتي»: globe language action removed (spacebar swipe/picker instead)
+                newArrangement = newArrangement.copy(
+                    dynamicActions = newArrangement.dynamicActions.filterNot {
+                        it is QuickAction.InsertK3Descriptor &&
+                            it.descriptor == dev.patrickgold.florisboard.ime.keyboard3.ImeActions.LawhatiSwitchLayout
+                    },
+                    hiddenActions = newArrangement.hiddenActions.filterNot {
+                        it is QuickAction.InsertK3Descriptor &&
+                            it.descriptor == dev.patrickgold.florisboard.ime.keyboard3.ImeActions.LawhatiSwitchLayout
+                    },
+                )
                 QuickActionArrangement.Default.forEach { defaultAction ->
                     if (defaultAction !in newArrangement) {
                         newArrangement = newArrangement.copy(
