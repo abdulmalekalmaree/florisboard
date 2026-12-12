@@ -14,7 +14,7 @@ import org.json.JSONObject
 
 /** Which «لوحتي» AI panel is open above the keyboard, if any. */
 enum class LawhatiPanel {
-    TRANSLATE, CHAT, IMPROVE, CORRECT, VOICE
+    TRANSLATE, CHAT, IMPROVE, CORRECT, VOICE, LANGUAGE
 }
 
 object LawhatiState {

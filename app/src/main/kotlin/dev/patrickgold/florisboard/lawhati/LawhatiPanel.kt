@@ -147,6 +147,7 @@ fun LawhatiPanelHost() {
                 LawhatiPanel.IMPROVE -> ImprovePanel(colors)
                 LawhatiPanel.CORRECT -> CorrectPanel(colors)
                 LawhatiPanel.VOICE -> VoicePanel(colors)
+                LawhatiPanel.LANGUAGE -> LanguagePanel(colors)
             }
         }
     }
@@ -707,5 +708,32 @@ private fun VoicePanel(colors: LawhatiColors) {
             Spacer(Modifier.height(8.dp))
             Text(it, color = Color(0xFFB3261E), fontSize = 14.sp)
         }
+    }
+}
+
+
+/** Language picker opened by long-pressing the spacebar. */
+@Composable
+private fun LanguagePanel(colors: LawhatiColors) {
+    val prefs by FlorisPreferenceStore
+    val current by prefs.lawhati.keyboardLayout.collectAsState()
+    val scope = rememberCoroutineScope()
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text("لغة لوحة المفاتيح", color = colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("ar" to "العربية", "tr" to "Türkçe", "en" to "English").forEach { (code, label) ->
+                LawhatiChip(label, selected = current == code, colors = colors) {
+                    scope.launch { prefs.lawhati.keyboardLayout.set(code) }
+                    LawhatiState.close()
+                }
+            }
+        }
+        Text(
+            "تلميح: اسحب المسطرة يميناً أو يساراً لتبديل اللغة بسرعة.",
+            color = colors.muted, fontSize = 13.sp,
+        )
     }
 }

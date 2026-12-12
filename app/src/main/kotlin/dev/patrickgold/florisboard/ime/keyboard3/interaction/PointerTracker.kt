@@ -131,6 +131,8 @@ class PointerTracker(
 
     private var lastUpKeyState: LastUpKey? = null
     private var spaceSwipeConsumed = false
+    private var spaceLongPressJob: Job? = null
+    private var spaceLongPressConsumed = false
 
     private fun TouchKey.isLawhatiSpaceBar(): Boolean {
         val out = attrs.output
@@ -156,6 +158,7 @@ class PointerTracker(
         }
 
         spaceSwipeConsumed = false
+        spaceLongPressConsumed = false
         val downLayerId = imeController.snapshotState().touchLayerId
         val downKey = touchKeyboard.findKey(downLayerId, down.position.normalized(size)) ?: return
 
@@ -278,6 +281,20 @@ class PointerTracker(
                 }
             }
             interactionController.performFeedback(InteractionKind.KeyPress)
+            if (downKey.isLawhatiSpaceBar()) {
+                // Long-press spacebar = language picker (SwiftKey-like fallback).
+                spaceLongPressJob?.cancel()
+                spaceLongPressJob = scope.launch {
+                    delay(longPressTimeout)
+                    if (!spaceSwipeConsumed) {
+                        spaceLongPressConsumed = true
+                        interactionController.performFeedback(InteractionKind.LongPress)
+                        dev.patrickgold.florisboard.lawhati.LawhatiState.open(
+                            dev.patrickgold.florisboard.lawhati.LawhatiPanel.LANGUAGE
+                        )
+                    }
+                }
+            }
         }
     }
 
@@ -297,18 +314,15 @@ class PointerTracker(
             if (!spaceSwipeConsumed && trackedPointer.downKey.isLawhatiSpaceBar()) {
                 val dx = move.position.x - trackedPointer.down.position.x
                 val dy = move.position.y - trackedPointer.down.position.y
-                if (kotlin.math.abs(dx) > size.width * 0.06f &&
+                if (kotlin.math.abs(dx) > size.width * 0.04f &&
                     kotlin.math.abs(dx) > kotlin.math.abs(dy)
                 ) {
                     spaceSwipeConsumed = true
+                    spaceLongPressJob?.cancel()
                     trackedPointer.longPress.extendedJob?.cancel()
                     trackedPointer.repeatJob?.cancel()
-                    imeController.updateState {
-                        emit(
-                            if (dx > 0) ImeActions.LawhatiSwitchLayout
-                            else ImeActions.LawhatiSwitchLayoutPrev
-                        )
-                    }
+                    interactionController.performFeedback(InteractionKind.KeyPress)
+                    imeController.lawhatiSwitchLayout(forward = dx > 0)
                 }
             }
             val longPress = trackedPointer.longPress
@@ -350,6 +364,7 @@ class PointerTracker(
             lastUpKeyState = LastUpKey(trackedPointer.downKey, up.uptimeMillis)
         }
         trackedOutputPointer.value?.takeIf { it.id == up.id }?.let { trackedPointer ->
+            spaceLongPressJob?.cancel()
             trackedPointer.longPress.extendedJob?.cancel()
             trackedPointer.repeatJob?.cancel()
             imeController.updateState {
@@ -360,15 +375,15 @@ class PointerTracker(
                 val swipeDy = up.position.y - trackedPointer.down.position.y
                 val isSpaceSwipe = !spaceSwipeConsumed &&
                     trackedPointer.downKey.isLawhatiSpaceBar() &&
-                    kotlin.math.abs(swipeDx) > size.width * 0.06f &&
+                    kotlin.math.abs(swipeDx) > size.width * 0.04f &&
                     kotlin.math.abs(swipeDx) > kotlin.math.abs(swipeDy)
+                if (isSpaceSwipe) {
+                    imeController.lawhatiSwitchLayout(forward = swipeDx > 0)
+                }
                 val output = when {
                     spaceSwipeConsumed && trackedPointer.downKey.isLawhatiSpaceBar() -> null
-                    isSpaceSwipe -> if (swipeDx > 0) {
-                        ImeActions.LawhatiSwitchLayout
-                    } else {
-                        ImeActions.LawhatiSwitchLayoutPrev
-                    }
+                    spaceLongPressConsumed && trackedPointer.downKey.isLawhatiSpaceBar() -> null
+                    isSpaceSwipe -> null
                     trackedPointer.downKey == trackedMultiTapSeq.value?.touchKey -> null
                     trackedPointer.longPress.shouldShowExtendedPopup() -> {
                         trackedPointer.longPress.extendedKeys.getOrNull(trackedPointer.longPress.extendedFocusedIndex)

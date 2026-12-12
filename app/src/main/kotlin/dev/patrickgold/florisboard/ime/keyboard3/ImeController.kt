@@ -181,6 +181,19 @@ class ImeController(
         }
     }
 
+    // «لوحتي» language switching, callable directly from gesture code
+    // (bypasses emit/interceptor routing so a swipe can never be swallowed).
+    fun lawhatiSwitchLayout(forward: Boolean) {
+        val order = listOf("ar", "tr", "en")
+        val idx = order.indexOf(prefs.lawhati.keyboardLayout.get()).coerceAtLeast(0)
+        val next = order[(idx + if (forward) 1 else order.size - 1) % order.size]
+        scope.launch { prefs.lawhati.keyboardLayout.set(next) }
+    }
+
+    fun lawhatiSetLayout(code: String) {
+        scope.launch { prefs.lawhati.keyboardLayout.set(code) }
+    }
+
     fun setEmitInterceptor(interceptor: EmitInterceptor?) {
         emitInterceptor.store(interceptor)
     }
@@ -443,22 +456,8 @@ class ImeController(
                 ImeActions.LawhatiImprove -> LawhatiState.toggle(LawhatiPanel.IMPROVE)
                 ImeActions.LawhatiCorrect -> LawhatiState.toggle(LawhatiPanel.CORRECT)
                 ImeActions.LawhatiVoice -> LawhatiState.toggle(LawhatiPanel.VOICE)
-                ImeActions.LawhatiSwitchLayout -> {
-                    val next = when (prefs.lawhati.keyboardLayout.get()) {
-                        "ar" -> "tr"
-                        "tr" -> "en"
-                        else -> "ar"
-                    }
-                    scope.launch { prefs.lawhati.keyboardLayout.set(next) }
-                }
-                ImeActions.LawhatiSwitchLayoutPrev -> {
-                    val prev = when (prefs.lawhati.keyboardLayout.get()) {
-                        "ar" -> "en"
-                        "en" -> "tr"
-                        else -> "ar"
-                    }
-                    scope.launch { prefs.lawhati.keyboardLayout.set(prev) }
-                }
+                ImeActions.LawhatiSwitchLayout -> lawhatiSwitchLayout(forward = true)
+                ImeActions.LawhatiSwitchLayoutPrev -> lawhatiSwitchLayout(forward = false)
                 else -> super.emitDescriptor(descriptor)
             }
             reevaluateInputShiftState()
