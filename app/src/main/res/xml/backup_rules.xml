@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <include
-        domain="root"
-        path="jetpref_datastore"/>
+    <!-- «لوحتي»: jetpref_datastore excluded (holds encrypted Gemini key) -->
     <include
         domain="file"
         path="ime"/>

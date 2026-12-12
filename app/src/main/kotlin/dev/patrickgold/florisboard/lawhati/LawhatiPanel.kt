@@ -130,6 +130,9 @@ internal fun LawhatiChip(
 @Composable
 fun LawhatiPanelHost() {
     val panel by LawhatiState.panel.collectAsState()
+    DisposableEffect(panel) {
+        onDispose { Gemini.cancelActive() }
+    }
     val current = panel ?: return
     val colors = lawhatiColors()
     androidx.compose.runtime.CompositionLocalProvider(
@@ -316,7 +319,7 @@ private fun TranslatePanel(colors: LawhatiColors) {
                                 try {
                                     preview = withContext(Dispatchers.IO) {
                                         Gemini.translate(
-                                            prefs.lawhati.geminiApiKey.get(),
+                                            dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()),
                                             prefs.lawhati.geminiModel.get(),
                                             src.text, from, to,
                                         )
@@ -403,7 +406,7 @@ private fun ImprovePanel(colors: LawhatiColors) {
                                 try {
                                     preview = withContext(Dispatchers.IO) {
                                         Gemini.rewrite(
-                                            prefs.lawhati.geminiApiKey.get(),
+                                            dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()),
                                             prefs.lawhati.geminiModel.get(),
                                             msg.text, mode,
                                         )
@@ -462,7 +465,7 @@ private fun CorrectPanel(colors: LawhatiColors) {
             try {
                 val out = withContext(Dispatchers.IO) {
                     Gemini.rewrite(
-                        prefs.lawhati.geminiApiKey.get(),
+                        dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()),
                         prefs.lawhati.geminiModel.get(),
                         src.text, "grammar",
                     )
@@ -669,7 +672,7 @@ private fun VoicePanel(colors: LawhatiColors) {
                                     val out = withContext(Dispatchers.IO) {
                                         val bytes = file.readBytes()
                                         Gemini.transcribe(
-                                            prefs.lawhati.geminiApiKey.get(),
+                                            dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()),
                                             prefs.lawhati.geminiModel.get(),
                                             bytes, "audio/wav",
                                             if (translateToTurkish) "tr" else null,

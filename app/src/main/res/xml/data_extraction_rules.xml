@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «لوحتي»: preferences (which hold the encrypted Gemini key) are excluded
+     from cloud backup and device transfer; the Keystore key never leaves
+     the device anyway, so a restored copy would be useless. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="jetpref_datastore"/>
+        <include domain="file" path="ime"/>
+        <include domain="database" path="floris_user_dictionary"/>
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="jetpref_datastore"/>
+        <include domain="file" path="ime"/>
+        <include domain="database" path="floris_user_dictionary"/>
+    </device-transfer>
+</data-extraction-rules>

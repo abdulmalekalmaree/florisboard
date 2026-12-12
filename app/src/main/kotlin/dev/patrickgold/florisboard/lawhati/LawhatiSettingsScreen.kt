@@ -25,6 +25,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,11 +60,17 @@ fun LawhatiSettingsScreen() {
     val scope = rememberCoroutineScope()
 
     val savedKey by prefs.lawhati.geminiApiKey.collectAsState()
+    // Migrate a legacy plaintext key to Keystore-encrypted form.
+    LaunchedEffect(savedKey) {
+        if (savedKey.isNotBlank() && !LawhatiKeyStore.isEncrypted(savedKey)) {
+            prefs.lawhati.geminiApiKey.set(LawhatiKeyStore.encryptForStorage(savedKey))
+        }
+    }
     val model by prefs.lawhati.geminiModel.collectAsState()
     val aiCorrectEnabled by prefs.lawhati.aiCorrectEnabled.collectAsState()
     val keyboardLayout by prefs.lawhati.keyboardLayout.collectAsState()
 
-    var keyInput by remember(savedKey) { mutableStateOf(savedKey) }
+    var keyInput by remember(savedKey) { mutableStateOf(LawhatiKeyStore.decrypt(savedKey)) }
     var keyVisible by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
@@ -110,7 +117,7 @@ fun LawhatiSettingsScreen() {
                 Button(
                     onClick = {
                         scope.launch {
-                            prefs.lawhati.geminiApiKey.set(keyInput.trim())
+                            prefs.lawhati.geminiApiKey.set(LawhatiKeyStore.encryptForStorage(keyInput.trim()))
                             status = "حُفظ المفتاح ✓"
                         }
                     },
@@ -122,7 +129,7 @@ fun LawhatiSettingsScreen() {
                         busy = true
                         status = "جارٍ اختبار المفتاح…"
                         scope.launch {
-                            prefs.lawhati.geminiApiKey.set(keyInput.trim())
+                            prefs.lawhati.geminiApiKey.set(LawhatiKeyStore.encryptForStorage(keyInput.trim()))
                             status = try {
                                 withContext(Dispatchers.IO) {
                                     Gemini.testKey(keyInput.trim(), model)

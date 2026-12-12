@@ -14,6 +14,14 @@ import java.net.URL
 object Gemini {
     class Fail(val msgAr: String) : Exception(msgAr)
 
+    @Volatile private var activeConn: HttpURLConnection? = null
+
+    /** Cancel the in-flight request, if any (panel closed / new request). */
+    fun cancelActive() {
+        try { activeConn?.disconnect() } catch (e: Exception) { /* ignore */ }
+        activeConn = null
+    }
+
     fun translate(apiKey: String, model: String, text: String, fromLang: String, toLang: String): String {
         if (apiKey.isBlank()) throw Fail("لا يوجد مفتاح Gemini — أدخله من إعدادات لوحتي")
         val fromName = langName(fromLang); val toName = langName(toLang)
@@ -134,6 +142,7 @@ object Gemini {
         val url = URL("https://generativelanguage.googleapis.com/v1beta/models/${model.trim()}:generateContent")
         var conn: HttpURLConnection? = null
         try {
+            cancelActive()
             conn = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 connectTimeout = 15000; readTimeout = readTimeoutMs
@@ -141,6 +150,7 @@ object Gemini {
                 setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 setRequestProperty("x-goog-api-key", apiKey.trim())
             }
+            activeConn = conn
             conn.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
             val code = conn.responseCode
             val stream = if (code in 200..299) conn.inputStream else conn.errorStream
@@ -155,9 +165,16 @@ object Gemini {
             if (out.isEmpty()) throw Fail("رد فارغ من Gemini — حاول مجدداً")
             return out
         } catch (e: Fail) { throw e
+        } catch (e: java.net.SocketTimeoutException) {
+            throw Fail("انتهت مهلة الاتصال — الشبكة بطيئة، حاول مجدداً")
+        } catch (e: java.net.UnknownHostException) {
+            throw Fail("لا يوجد اتصال بالإنترنت — تحقق من الشبكة وحاول مجدداً")
         } catch (e: Exception) {
             throw Fail("تعذّر الاتصال — تحقق من الإنترنت وحاول مجدداً")
-        } finally { conn?.disconnect() }
+        } finally {
+            if (activeConn === conn) activeConn = null
+            conn?.disconnect()
+        }
     }
 
     private fun errorAr(code: Int, body: String): String {

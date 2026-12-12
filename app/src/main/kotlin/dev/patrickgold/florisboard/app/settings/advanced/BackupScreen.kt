@@ -79,6 +79,7 @@ private data class BackupWorkspace(
 
 @Composable
 fun BackupScreen() {
+    val prefs by FlorisPreferenceStore
     val context = LocalContext.current
     val extensionController = LocalExtensionController.current
     val interactionController = LocalInteractionController.current
@@ -126,7 +127,14 @@ fun BackupScreen() {
                 .subRef(AndroidAppDataStorage.JETPREF_DIR_NAME)
                 .subRef("${FlorisPreferenceModel.NAME}.${AndroidAppDataStorage.JETPREF_FILE_EXT}")
             val (_, prefPath) = storage.resolve(prefRef)
-            FlorisPreferenceStore.export(FileBasedStorage(prefPath.toString())).getOrThrow()
+            // «لوحتي»: never put the Gemini API key in a backup ZIP.
+            val storedKey = prefs.lawhati.geminiApiKey.get()
+            try {
+                if (storedKey.isNotEmpty()) prefs.lawhati.geminiApiKey.set("")
+                FlorisPreferenceStore.export(FileBasedStorage(prefPath.toString())).getOrThrow()
+            } finally {
+                if (storedKey.isNotEmpty()) prefs.lawhati.geminiApiKey.set(storedKey)
+            }
         }
         if (filter.includesAnyExtension()) {
             extensionController.backup(

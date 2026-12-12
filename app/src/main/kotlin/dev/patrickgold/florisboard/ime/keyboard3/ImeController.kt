@@ -344,7 +344,7 @@ class ImeController(
             val text = value.toText()
             if (text.length == 1 && text[0] in ".؟!?۔" &&
                 prefs.lawhati.aiCorrectEnabled.get() &&
-                prefs.lawhati.geminiApiKey.get().isNotBlank()
+                dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()).isNotBlank()
             ) {
                 LawhatiState.openAutoCorrect()
             }

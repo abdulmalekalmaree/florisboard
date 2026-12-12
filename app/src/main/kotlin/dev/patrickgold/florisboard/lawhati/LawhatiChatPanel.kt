@@ -80,7 +80,7 @@ internal fun ChatPanel(colors: LawhatiColors) {
             try {
                 val reply = withContext(Dispatchers.IO) {
                     Gemini.chat(
-                        prefs.lawhati.geminiApiKey.get(),
+                        dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()),
                         prefs.lawhati.geminiModel.get(),
                         newHistory.takeLast(20),
                     )
@@ -100,7 +100,7 @@ internal fun ChatPanel(colors: LawhatiColors) {
     // a key is set; otherwise the panel just shows the setup notice and
     // typing must keep going to the target field).
     DisposableEffect(Unit) {
-        if (prefs.lawhati.geminiApiKey.get().isBlank()) {
+        if (dev.patrickgold.florisboard.lawhati.LawhatiKeyStore.decrypt(prefs.lawhati.geminiApiKey.get()).isBlank()) {
             return@DisposableEffect onDispose { }
         }
         imeController.setEmitInterceptor { value ->
