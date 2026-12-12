@@ -5,8 +5,8 @@
 
     <displays>
         <display keyId="base" display="${base_display}" />
-        <display keyId="base-to-shift" display="@fl:icon/shift" />
-        <display keyId="shift-to-base" display="@fl:icon/shift" />
+        <display keyId="base-to-shift" display="ً◌" />
+        <display keyId="shift-to-base" display="أبجد" />
         <display keyId="symbol-1" display="${symbol_1_display}" />
         <display keyId="symbol-2" display="${symbol_2_display}" />
         <display keyId="numeric" display="${numeric_display}" />
@@ -29,6 +29,19 @@
         <key id="bksp" output="@k3:action/backspace" stretch="true" />
         <key id="enter" output="@k3:action/enter" width="1.6" />
         <key id="lang-switch" output="@fl:action/lawhati_switch_layout" />
+        <key id="emoji" output="@fl:action/show_media_panel" />
+        <key id="mic" output="@fl:action/lawhati_voice" />
+        <key id="ar-num-1" output="١" longPressKeyIds="1" longPressDefaultKeyId="1" />
+        <key id="ar-num-2" output="٢" longPressKeyIds="2" longPressDefaultKeyId="2" />
+        <key id="ar-num-3" output="٣" longPressKeyIds="3" longPressDefaultKeyId="3" />
+        <key id="ar-num-4" output="٤" longPressKeyIds="4" longPressDefaultKeyId="4" />
+        <key id="ar-num-5" output="٥" longPressKeyIds="5" longPressDefaultKeyId="5" />
+        <key id="ar-num-6" output="٦" longPressKeyIds="6" longPressDefaultKeyId="6" />
+        <key id="ar-num-7" output="٧" longPressKeyIds="7" longPressDefaultKeyId="7" />
+        <key id="ar-num-8" output="٨" longPressKeyIds="8" longPressDefaultKeyId="8" />
+        <key id="ar-num-9" output="٩" longPressKeyIds="9" longPressDefaultKeyId="9" />
+        <key id="ar-num-0" output="٠" longPressKeyIds="0" longPressDefaultKeyId="0" />
+        <key id="ar-pound" output="£" longPressKeyIds="dollar euro" longPressDefaultKeyId="dollar" />
 
         <key id="0" output="0" />
         <key id="1" output="1" />
@@ -122,17 +135,19 @@
         <import path="flex://org.florisboard.k3.foundation/layers-touch.xml" />
 
         <layer id="base">
+            <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />
             <row keys="dad sad tha qaf fa ghayn ayn ha kha hha jim" />
             <row keys="shin sin ya ba lam alif ta nun mim kaf ta-marbuta" />
-            <row keys="hamza za tta dhal dal zay ra waw alif-maqsura bksp" />
-            <row keys="symbol-1 ar-comma lang-switch base-to-shift space period enter" />
+            <row keys="hamza za tta dhal dal zay ra waw alif-maqsura base-to-shift bksp" />
+            <row keys="symbol-1 emoji mic space period enter" />
         </layer>
 
         <layer id="shift">
+            <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />
             <row keys="fathatan dammatan kasratan fatha damma kasra shadda sukun tatweel superscript-alif madda-above" />
             <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza alif-wasla ar-question ar-comma ar-semicolon ar-percent" />
-            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza hamza ta-marbuta alif-maqsura alif-wasla bksp" />
-            <row keys="symbol-1 ar-comma lang-switch shift-to-base space period enter" />
+            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza hamza ta-marbuta alif-maqsura shift-to-base bksp" />
+            <row keys="symbol-1 emoji mic space period enter" />
         </layer>
 
 
@@ -159,10 +174,10 @@
     </layers>
 
     <variables>
-        <string id="base_display" value="ABC" />
+        <string id="base_display" value="أبجد" />
         <string id="shift_display" value="\u{21EA}" />
         <string id="numeric_display" value="1 2&#10;3 4" />
-        <string id="symbol_1_display" value="?123" />
+        <string id="symbol_1_display" value="123" />
         <string id="symbol_2_display" value="\u{003D 005C 003C}" />
     </variables>
 </keyboard3>
