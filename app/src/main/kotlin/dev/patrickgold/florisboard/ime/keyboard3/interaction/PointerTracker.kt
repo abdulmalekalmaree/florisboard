@@ -59,6 +59,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import org.k3lp.lib.text.K3String
+import org.k3lp.lib.text.asK3String
 import org.k3lp.model.K3Model
 import org.k3lp.model.layer.K3LayerId
 import kotlin.math.pow
@@ -128,6 +130,13 @@ class PointerTracker(
         field = MutableStateFlow(null)
 
     private var lastUpKeyState: LastUpKey? = null
+    private var spaceSwipeConsumed = false
+
+    private fun TouchKey.isLawhatiSpaceBar(): Boolean {
+        val out = attrs.output
+        return (out is K3String && out == " ".asK3String()) ||
+            attrs.id.value in setOf("space", "space-numeric", "space-no-stretch")
+    }
 
     suspend fun mutateLocked(action: suspend PointerTracker.() -> Unit) {
         mutationGuard.withLock { action() }
@@ -146,6 +155,7 @@ class PointerTracker(
             handleUp(down.copy(id = trackedPointer.id), size)
         }
 
+        spaceSwipeConsumed = false
         val downLayerId = imeController.snapshotState().touchLayerId
         val downKey = touchKeyboard.findKey(downLayerId, down.position.normalized(size)) ?: return
 
@@ -284,6 +294,23 @@ class PointerTracker(
             }
         }
         trackedOutputPointer.value?.takeIf { it.id == move.id }?.let { trackedPointer ->
+            if (!spaceSwipeConsumed && trackedPointer.downKey.isLawhatiSpaceBar()) {
+                val dx = move.position.x - trackedPointer.down.position.x
+                val dy = move.position.y - trackedPointer.down.position.y
+                if (kotlin.math.abs(dx) > size.width * 0.06f &&
+                    kotlin.math.abs(dx) > kotlin.math.abs(dy)
+                ) {
+                    spaceSwipeConsumed = true
+                    trackedPointer.longPress.extendedJob?.cancel()
+                    trackedPointer.repeatJob?.cancel()
+                    imeController.updateState {
+                        emit(
+                            if (dx > 0) ImeActions.LawhatiSwitchLayout
+                            else ImeActions.LawhatiSwitchLayoutPrev
+                        )
+                    }
+                }
+            }
             val longPress = trackedPointer.longPress
             if (longPress.shouldShowExtendedPopup()) {
                 val position = move.position.normalized(size).let { position ->
@@ -331,10 +358,12 @@ class PointerTracker(
                 // a plain tap still inserts a space.
                 val swipeDx = up.position.x - trackedPointer.down.position.x
                 val swipeDy = up.position.y - trackedPointer.down.position.y
-                val isSpaceSwipe = trackedPointer.downKey.isSuitableForSpaceBarDisplayOverride &&
-                    kotlin.math.abs(swipeDx) > size.width * 0.10f &&
-                    kotlin.math.abs(swipeDx) > kotlin.math.abs(swipeDy) * 1.5f
+                val isSpaceSwipe = !spaceSwipeConsumed &&
+                    trackedPointer.downKey.isLawhatiSpaceBar() &&
+                    kotlin.math.abs(swipeDx) > size.width * 0.06f &&
+                    kotlin.math.abs(swipeDx) > kotlin.math.abs(swipeDy)
                 val output = when {
+                    spaceSwipeConsumed && trackedPointer.downKey.isLawhatiSpaceBar() -> null
                     isSpaceSwipe -> if (swipeDx > 0) {
                         ImeActions.LawhatiSwitchLayout
                     } else {
