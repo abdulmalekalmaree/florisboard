@@ -80,6 +80,7 @@ object ImeActions {
     val LawhatiCorrect = flAction("lawhati_correct")
     val LawhatiVoice = flAction("lawhati_voice")
     val LawhatiSwitchLayout = flAction("lawhati_switch_layout")
+    val LawhatiSwitchLayoutPrev = flAction("lawhati_switch_layout_prev")
 
     val NoopDragMarker = flAction("noop_drag_marker")
     val NoopSpacer = flAction("noop_spacer")

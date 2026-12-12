@@ -37,6 +37,7 @@ import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.fastFold
 import androidx.compose.ui.util.fastForEach
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
+import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.florisboard.ime.keyboard3.ImeController
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
@@ -325,7 +326,20 @@ class PointerTracker(
             trackedPointer.longPress.extendedJob?.cancel()
             trackedPointer.repeatJob?.cancel()
             imeController.updateState {
+                // «لوحتي» spacebar swipe: horizontal swipe on space cycles
+                // language (right = next ar→tr→en, left = previous);
+                // a plain tap still inserts a space.
+                val swipeDx = up.position.x - trackedPointer.down.position.x
+                val swipeDy = up.position.y - trackedPointer.down.position.y
+                val isSpaceSwipe = trackedPointer.downKey.isSuitableForSpaceBarDisplayOverride &&
+                    kotlin.math.abs(swipeDx) > size.width * 0.10f &&
+                    kotlin.math.abs(swipeDx) > kotlin.math.abs(swipeDy) * 1.5f
                 val output = when {
+                    isSpaceSwipe -> if (swipeDx > 0) {
+                        ImeActions.LawhatiSwitchLayout
+                    } else {
+                        ImeActions.LawhatiSwitchLayoutPrev
+                    }
                     trackedPointer.downKey == trackedMultiTapSeq.value?.touchKey -> null
                     trackedPointer.longPress.shouldShowExtendedPopup() -> {
                         trackedPointer.longPress.extendedKeys.getOrNull(trackedPointer.longPress.extendedFocusedIndex)

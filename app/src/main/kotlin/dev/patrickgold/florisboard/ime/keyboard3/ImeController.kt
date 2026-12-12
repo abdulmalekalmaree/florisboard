@@ -451,6 +451,14 @@ class ImeController(
                     }
                     scope.launch { prefs.lawhati.keyboardLayout.set(next) }
                 }
+                ImeActions.LawhatiSwitchLayoutPrev -> {
+                    val prev = when (prefs.lawhati.keyboardLayout.get()) {
+                        "ar" -> "en"
+                        "en" -> "tr"
+                        else -> "ar"
+                    }
+                    scope.launch { prefs.lawhati.keyboardLayout.set(prev) }
+                }
                 else -> super.emitDescriptor(descriptor)
             }
             reevaluateInputShiftState()
