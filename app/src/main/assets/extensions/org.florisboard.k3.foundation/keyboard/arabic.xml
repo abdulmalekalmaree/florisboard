@@ -13,6 +13,16 @@
         <display keyId="base-numeric" display="${base_display}" />
         <display keyId="symbols-numeric" display="${symbol_1_display}" />
         <display keyId="space-numeric" display="@fl:icon/space_bar" />
+        <display keyId="fathatan" display="◌ً" />
+        <display keyId="dammatan" display="◌ٌ" />
+        <display keyId="kasratan" display="◌ٍ" />
+        <display keyId="fatha" display="◌َ" />
+        <display keyId="damma" display="◌ُ" />
+        <display keyId="kasra" display="◌ِ" />
+        <display keyId="shadda" display="◌ّ" />
+        <display keyId="sukun" display="◌ْ" />
+        <display keyId="superscript-alif" display="◌ٰ" />
+        <display keyId="madda-above" display="◌ٓ" />
     </displays>
 
     <keys>
@@ -133,6 +143,10 @@
 
     <layers formId="touch" minDeviceWidth="1">
         <import path="flex://org.florisboard.k3.foundation/layers-touch.xml" />
+
+        <layer id="numrow">
+            <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />
+        </layer>
 
         <layer id="base">
             <row keys="ar-num-1 ar-num-2 ar-num-3 ar-num-4 ar-num-5 ar-num-6 ar-num-7 ar-num-8 ar-num-9 ar-num-0 ar-pound" />

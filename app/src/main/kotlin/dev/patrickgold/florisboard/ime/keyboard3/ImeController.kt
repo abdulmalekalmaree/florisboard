@@ -107,7 +107,9 @@ class ImeController(
         prefs.keyboard.flickKeyHintPlacement.asFlow(),
     ) { values ->
         TouchModelOptions(
-            showNumberRow = values[0] as Boolean,
+            // «لوحتي» fork: layouts ship their own number row; the upstream
+            // Western numrow would duplicate it (seen in user screenshot).
+            showNumberRow = false,
             fnKeyEnabled = values[1] as Boolean,
             fnKeyArrangement = values[2] as FnKeyArrangement,
             longPressKeyHintEnabled = values[3] as Boolean,
