@@ -89,8 +89,14 @@ data class QuickActionArrangement(
 
     companion object {
         val Default = QuickActionArrangement(
-            stickyAction = QuickAction.InsertK3Descriptor(ImeActions.ExternalVoiceInput),
+            stickyAction = QuickAction.InsertK3Descriptor(ImeActions.LawhatiVoice),
             dynamicActions = listOf(
+                // «لوحتي» AI actions first (fork addition)
+                QuickAction.InsertK3Descriptor(ImeActions.LawhatiTranslate),
+                QuickAction.InsertK3Descriptor(ImeActions.LawhatiChat),
+                QuickAction.InsertK3Descriptor(ImeActions.LawhatiImprove),
+                QuickAction.InsertK3Descriptor(ImeActions.LawhatiCorrect),
+                QuickAction.InsertK3Descriptor(ImeActions.LawhatiSwitchLayout),
                 QuickAction.InsertK3Descriptor(ImeActions.ToggleFloatingWindow),
                 QuickAction.InsertK3Descriptor(ImeActions.ToggleResizeMode),
                 QuickAction.InsertK3Descriptor(ImeActions.Undo),

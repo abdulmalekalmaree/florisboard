@@ -56,6 +56,14 @@ object ImeIcons {
     val Undo = flIcon("undo")
     val Voice = flIcon("voice")
 
+    // «لوحتي» AI action icons (fork addition)
+    val LawhatiTranslate = flIcon("lawhati_translate")
+    val LawhatiChat = flIcon("lawhati_chat")
+    val LawhatiImprove = flIcon("lawhati_improve")
+    val LawhatiCorrect = flIcon("lawhati_correct")
+    val LawhatiVoice = flIcon("lawhati_voice")
+    val LawhatiSwitchLayout = flIcon("lawhati_switch_layout")
+
     private fun flIcon(name: String): K3Descriptor {
         return K3Descriptor("fl", "icon", name)
     }

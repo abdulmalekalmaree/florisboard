@@ -1,0 +1,168 @@
+<keyboard3 xmlns="https://schemas.unicode.org/cldr/45/keyboard3" conformsTo="45" locale="ar">
+    <!-- «لوحتي» fork layout, based on the FlorisBoard foundation keyboard
+         structure (Apache-2.0). -->
+    <info author="Lawhati fork of FlorisBoard" name="Arabic (Lawhati)" layout="Arabic (Lawhati)" indicator="ع" />
+
+    <displays>
+        <display keyId="base" display="${base_display}" />
+        <display keyId="base-to-shift" display="@fl:icon/shift" />
+        <display keyId="shift-to-base" display="@fl:icon/shift" />
+        <display keyId="symbol-1" display="${symbol_1_display}" />
+        <display keyId="symbol-2" display="${symbol_2_display}" />
+        <display keyId="numeric" display="${numeric_display}" />
+        <display keyId="base-numeric" display="${base_display}" />
+        <display keyId="symbols-numeric" display="${symbol_1_display}" />
+        <display keyId="space-numeric" display="@fl:icon/space_bar" />
+    </displays>
+
+    <keys>
+        <import base="cldr" path="45/keys-Zyyy-punctuation.xml" />
+        <import base="cldr" path="45/keys-Zyyy-currency.xml" />
+
+        <key id="base" layerId="base" width="1.5" />
+        <key id="base-to-shift" layerId="shift" width="1.5" />
+        <key id="shift-to-base" layerId="base" width="1.5" />
+        <key id="numeric" layerId="numeric" />
+        <key id="symbol-1" layerId="symbol-1" width="1.5" />
+        <key id="symbol-2" layerId="symbol-2" width="1.5" />
+
+        <key id="bksp" output="@k3:action/backspace" stretch="true" />
+        <key id="enter" output="@k3:action/enter" width="1.6" />
+        <key id="lang-switch" output="@fl:action/lawhati_switch_layout" />
+
+        <key id="0" output="0" />
+        <key id="1" output="1" />
+        <key id="2" output="2" />
+        <key id="3" output="3" />
+        <key id="4" output="4" />
+        <key id="5" output="5" />
+        <key id="6" output="6" />
+        <key id="7" output="7" />
+        <key id="8" output="8" />
+        <key id="9" output="9" />
+
+        <key id="dad" output="ض" />
+        <key id="sad" output="ص" />
+        <key id="tha" output="ث" />
+        <key id="qaf" output="ق" />
+        <key id="fa" output="ف" />
+        <key id="ghayn" output="غ" />
+        <key id="ayn" output="ع" />
+        <key id="ha" output="ه" longPressKeyIds="ta-marbuta" longPressDefaultKeyId="ta-marbuta" />
+        <key id="kha" output="خ" />
+        <key id="hha" output="ح" />
+        <key id="jim" output="ج" />
+        <key id="shin" output="ش" />
+        <key id="sin" output="س" />
+        <key id="ya" output="ي" longPressKeyIds="ya-hamza alif-maqsura" longPressDefaultKeyId="ya-hamza" />
+        <key id="ba" output="ب" />
+        <key id="lam" output="ل" />
+        <key id="alif" output="ا" longPressKeyIds="alif-hamza-above alif-hamza-below alif-madda alif-wasla" longPressDefaultKeyId="alif-hamza-above" />
+        <key id="ta" output="ت" />
+        <key id="nun" output="ن" />
+        <key id="mim" output="م" />
+        <key id="kaf" output="ك" />
+        <key id="ta-marbuta" output="ة" longPressKeyIds="ha" longPressDefaultKeyId="ha" />
+        <key id="hamza" output="ء" />
+        <key id="za" output="ظ" />
+        <key id="tta" output="ط" />
+        <key id="dhal" output="ذ" />
+        <key id="dal" output="د" />
+        <key id="zay" output="ز" />
+        <key id="ra" output="ر" />
+        <key id="waw" output="و" longPressKeyIds="waw-hamza" longPressDefaultKeyId="waw-hamza" />
+        <key id="alif-maqsura" output="ى" />
+        <key id="fathatan" output="ً" />
+        <key id="dammatan" output="ٌ" />
+        <key id="kasratan" output="ٍ" />
+        <key id="fatha" output="َ" />
+        <key id="damma" output="ُ" />
+        <key id="kasra" output="ِ" />
+        <key id="shadda" output="ّ" />
+        <key id="sukun" output="ْ" />
+        <key id="tatweel" output="ـ" />
+        <key id="superscript-alif" output="ٰ" />
+        <key id="madda-above" output="ٓ" />
+        <key id="alif-hamza-above" output="أ" />
+        <key id="alif-hamza-below" output="إ" />
+        <key id="alif-madda" output="آ" />
+        <key id="waw-hamza" output="ؤ" />
+        <key id="ya-hamza" output="ئ" />
+        <key id="alif-wasla" output="ٱ" />
+        <key id="ar-question" output="؟" />
+        <key id="ar-comma" output="،" />
+        <key id="ar-semicolon" output="؛" />
+        <key id="ar-percent" output="٪" />
+
+        <key id="plus-numeric" output="+" width="1.8" longPressKeyIds="hyphen asterisk slash" />
+        <key id="open-paren-numeric" output="(" width="1.8" longPressKeyIds="open-square open-curly" />
+        <key id="close-paren-numeric" output=")" width="1.8" longPressKeyIds="close-square close-curly" />
+        <key id="percent-numeric" output="%" width="1.8" />
+        <key id="space-numeric" output="\u{0020}" width="1.8" />
+        <key id="bksp-numeric" output="@k3:action/backspace" width="1.8" />
+        <key id="base-numeric" layerId="base" width="1.8" />
+        <key id="comma-numeric" output="," width="1.1" />
+        <key id="symbols-numeric" layerId="symbol-1" width="1.9" />
+        <key id="equal-numeric" output="=" width="1.9" />
+        <key id="period-numeric" output="." width="1.1" />
+        <key id="enter-numeric" output="@k3:action/enter" width="1.8" />
+        <key id="0-numeric" width="3" output="0" />
+        <key id="1-numeric" width="3" output="1" />
+        <key id="2-numeric" width="3" output="2" />
+        <key id="3-numeric" width="3" output="3" />
+        <key id="4-numeric" width="3" output="4" />
+        <key id="5-numeric" width="3" output="5" />
+        <key id="6-numeric" width="3" output="6" />
+        <key id="7-numeric" width="3" output="7" />
+        <key id="8-numeric" width="3" output="8" />
+        <key id="9-numeric" width="3" output="9" />
+    </keys>
+
+    <layers formId="touch" minDeviceWidth="1">
+        <import path="flex://org.florisboard.k3.foundation/layers-touch.xml" />
+
+        <layer id="base">
+            <row keys="dad sad tha qaf fa ghayn ayn ha kha hha jim" />
+            <row keys="shin sin ya ba lam alif ta nun mim kaf ta-marbuta" />
+            <row keys="hamza za tta dhal dal zay ra waw alif-maqsura bksp" />
+            <row keys="symbol-1 ar-comma lang-switch base-to-shift space period enter" />
+        </layer>
+
+        <layer id="shift">
+            <row keys="fathatan dammatan kasratan fatha damma kasra shadda sukun tatweel superscript-alif madda-above" />
+            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza alif-wasla ar-question ar-comma ar-semicolon ar-percent" />
+            <row keys="alif-hamza-above alif-hamza-below alif-madda waw-hamza ya-hamza hamza ta-marbuta alif-maqsura alif-wasla bksp" />
+            <row keys="symbol-1 ar-comma lang-switch shift-to-base space period enter" />
+        </layer>
+
+
+        <layer id="symbol-1">
+            <row keys="1 2 3 4 5 6 7 8 9 0" />
+            <row keys="at hash euro percent amp hyphen plus open-paren close-paren slash" />
+            <row keys="symbol-2 asterisk double-quote apos colon semi-colon bang question bksp" />
+            <row keys="base comma numeric space period enter" />
+        </layer>
+
+        <layer id="symbol-2">
+            <row keys="tilde grave pipe gap gap gap gap gap gap gap" />
+            <row keys="yen pound dollar cent caret degree equal open-curly close-curly backslash" />
+            <row keys="symbol-1 underscore gap gap gap gap open-square close-square bksp" />
+            <row keys="base open-angle numeric space close-angle enter" />
+        </layer>
+
+        <layer id="numeric">
+            <row keys="plus-numeric 1-numeric 2-numeric 3-numeric percent-numeric" />
+            <row keys="open-paren-numeric 4-numeric 5-numeric 6-numeric space-numeric" />
+            <row keys="close-paren-numeric 7-numeric 8-numeric 9-numeric bksp-numeric" />
+            <row keys="base-numeric comma-numeric symbols-numeric 0-numeric equal-numeric period-numeric enter-numeric" />
+        </layer>
+    </layers>
+
+    <variables>
+        <string id="base_display" value="ABC" />
+        <string id="shift_display" value="\u{21EA}" />
+        <string id="numeric_display" value="1 2&#10;3 4" />
+        <string id="symbol_1_display" value="?123" />
+        <string id="symbol_2_display" value="\u{003D 005C 003C}" />
+    </variables>
+</keyboard3>

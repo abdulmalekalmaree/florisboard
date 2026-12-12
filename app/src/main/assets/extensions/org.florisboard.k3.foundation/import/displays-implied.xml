@@ -68,6 +68,14 @@ the mapping to a different display value.
 
     <display output="@fl:action/external_voice_input" display="@fl:icon/voice" />
 
+    <!-- «لوحتي» AI actions (fork addition) -->
+    <display output="@fl:action/lawhati_translate" display="@fl:icon/lawhati_translate" />
+    <display output="@fl:action/lawhati_chat" display="@fl:icon/lawhati_chat" />
+    <display output="@fl:action/lawhati_improve" display="@fl:icon/lawhati_improve" />
+    <display output="@fl:action/lawhati_correct" display="@fl:icon/lawhati_correct" />
+    <display output="@fl:action/lawhati_voice" display="@fl:icon/lawhati_voice" />
+    <display output="@fl:action/lawhati_switch_layout" display="@fl:icon/lawhati_switch_layout" />
+
     <display output="@fl:action/noop_drag_marker" display="@fl:icon/drag_marker" />
     <display output="@fl:action/noop_spacer" display="@fl:icon/close" />
 

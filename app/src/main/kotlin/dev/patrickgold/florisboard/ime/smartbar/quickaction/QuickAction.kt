@@ -112,6 +112,12 @@ fun QuickAction.computeDisplayName(imeState: ImeState): String {
             ImeActions.Undo -> R.string.quick_action__undo
             ImeActions.Redo -> R.string.quick_action__redo
             ImeActions.ExternalVoiceInput -> R.string.quick_action__voice_input
+            ImeActions.LawhatiTranslate -> R.string.quick_action__lawhati_translate
+            ImeActions.LawhatiChat -> R.string.quick_action__lawhati_chat
+            ImeActions.LawhatiImprove -> R.string.quick_action__lawhati_improve
+            ImeActions.LawhatiCorrect -> R.string.quick_action__lawhati_correct
+            ImeActions.LawhatiVoice -> R.string.quick_action__lawhati_voice
+            ImeActions.LawhatiSwitchLayout -> R.string.quick_action__lawhati_switch_layout
             ImeActions.NoopDragMarker -> if (imeState.flags.debugShowDragAndDropHelpers) {
                 R.string.quick_action__drag_marker
             } else {
@@ -153,6 +159,12 @@ fun QuickAction.computeTooltip(imeState: ImeState): String {
             ImeActions.Undo -> R.string.quick_action__undo__tooltip
             ImeActions.Redo -> R.string.quick_action__redo__tooltip
             ImeActions.ExternalVoiceInput -> R.string.quick_action__voice_input__tooltip
+            ImeActions.LawhatiTranslate -> R.string.quick_action__lawhati_translate__tooltip
+            ImeActions.LawhatiChat -> R.string.quick_action__lawhati_chat__tooltip
+            ImeActions.LawhatiImprove -> R.string.quick_action__lawhati_improve__tooltip
+            ImeActions.LawhatiCorrect -> R.string.quick_action__lawhati_correct__tooltip
+            ImeActions.LawhatiVoice -> R.string.quick_action__lawhati_voice__tooltip
+            ImeActions.LawhatiSwitchLayout -> R.string.quick_action__lawhati_switch_layout__tooltip
             ImeActions.NoopDragMarker -> if (imeState.flags.debugShowDragAndDropHelpers) {
                 R.string.quick_action__drag_marker__tooltip
             } else {

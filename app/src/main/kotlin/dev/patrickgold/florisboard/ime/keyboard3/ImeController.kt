@@ -41,6 +41,8 @@ import dev.patrickgold.florisboard.ime.keyboard3.touch.InputShiftState
 import dev.patrickgold.florisboard.ime.keyboard3.touch.ShiftKeyBehavior
 import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchModelCache
 import dev.patrickgold.florisboard.ime.keyboard3.touch.TouchModelOptions
+import dev.patrickgold.florisboard.lawhati.LawhatiPanel
+import dev.patrickgold.florisboard.lawhati.LawhatiState
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSuggestionType
 import dev.patrickgold.florisboard.ime.nlp.BreakIterators
 import dev.patrickgold.florisboard.ime.nlp.ClipboardSuggestionCandidate
@@ -135,8 +137,10 @@ class ImeController(
         }
 
         // TODO proper stateful compilation
-        scope.launch {
-            loadFoundationKeyboard(this@ImeController, storageController.activeStorage.value)
+        // «لوحتي» fork: (re)load the keyboard model whenever the selected
+        // layout (ar/tr/en) changes, including the initial load.
+        prefs.lawhati.keyboardLayout.asFlow().collectIn(scope) { layout ->
+            loadFoundationKeyboard(this@ImeController, storageController.activeStorage.value, layout)
         }
     }
 
@@ -320,6 +324,15 @@ class ImeController(
             super.emitText(value)
             expectedContentQueue.push(state.content)
             reevaluateInputShiftState()
+            // «لوحتي» 🪄 AI correction (default OFF): a finished sentence
+            // opens the correction panel, which previews before replacing.
+            val text = value.toText()
+            if (text.length == 1 && text[0] in ".؟!?۔" &&
+                prefs.lawhati.aiCorrectEnabled.get() &&
+                prefs.lawhati.geminiApiKey.get().isNotBlank()
+            ) {
+                LawhatiState.openAutoCorrect()
+            }
         }
 
         override fun emitDescriptor(descriptor: K3Descriptor) {
@@ -422,6 +435,20 @@ class ImeController(
                 ImeActions.CompactLayoutToLeft -> windowController?.actions?.compactLayoutToLeft()
                 ImeActions.CompactLayoutToRight -> windowController?.actions?.compactLayoutToRight()
                 ImeActions.ExternalVoiceInput -> FlorisImeService.switchToVoiceInputMethod()
+                // «لوحتي» AI actions (fork addition)
+                ImeActions.LawhatiTranslate -> LawhatiState.toggle(LawhatiPanel.TRANSLATE)
+                ImeActions.LawhatiChat -> LawhatiState.toggle(LawhatiPanel.CHAT)
+                ImeActions.LawhatiImprove -> LawhatiState.toggle(LawhatiPanel.IMPROVE)
+                ImeActions.LawhatiCorrect -> LawhatiState.toggle(LawhatiPanel.CORRECT)
+                ImeActions.LawhatiVoice -> LawhatiState.toggle(LawhatiPanel.VOICE)
+                ImeActions.LawhatiSwitchLayout -> {
+                    val next = when (prefs.lawhati.keyboardLayout.get()) {
+                        "ar" -> "tr"
+                        "tr" -> "en"
+                        else -> "ar"
+                    }
+                    scope.launch { prefs.lawhati.keyboardLayout.set(next) }
+                }
                 else -> super.emitDescriptor(descriptor)
             }
             reevaluateInputShiftState()

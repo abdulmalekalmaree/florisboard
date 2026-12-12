@@ -73,6 +73,14 @@ object ImeActions {
 
     val ExternalVoiceInput = flAction("external_voice_input")
 
+    // «لوحتي» AI actions (fork addition)
+    val LawhatiTranslate = flAction("lawhati_translate")
+    val LawhatiChat = flAction("lawhati_chat")
+    val LawhatiImprove = flAction("lawhati_improve")
+    val LawhatiCorrect = flAction("lawhati_correct")
+    val LawhatiVoice = flAction("lawhati_voice")
+    val LawhatiSwitchLayout = flAction("lawhati_switch_layout")
+
     val NoopDragMarker = flAction("noop_drag_marker")
     val NoopSpacer = flAction("noop_spacer")
 
@@ -111,6 +119,12 @@ object ImeActions {
         CompactLayoutToRight,
         ToggleResizeMode,
         ExternalVoiceInput,
+        LawhatiTranslate,
+        LawhatiChat,
+        LawhatiImprove,
+        LawhatiCorrect,
+        LawhatiVoice,
+        LawhatiSwitchLayout,
     )
 
     val Repeatable = listOf(

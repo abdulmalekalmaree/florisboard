@@ -36,8 +36,11 @@ import org.k3lp.model.compileToModel
 private val SCOPE_FOUNDATION = K3Descriptor("fl", "ext", "org.florisboard.k3.foundation")
 
 // TODO this is just a placeholder testing code, must be replaced by proper logic & extension-aware logic
+// «لوحتي» fork: loads the Arabic/Turkish/English layout selected in the
+// lawhati.keyboardLayout preference instead of the upstream German QWERTZ
+// placeholder (which remains in assets as fallback reference).
 @OptIn(WillRequireMigrationToRichErrors::class)
-suspend fun loadFoundationKeyboard(imeController: ImeController, storage: Storage) {
+suspend fun loadFoundationKeyboard(imeController: ImeController, storage: Storage, layout: String = "ar") {
     suspend fun loadAssetFile(path: String): TextSourceFile {
         val xml = withContext(Dispatchers.IO) {
             val ref = FlorisRef.assets("extensions/org.florisboard.k3.foundation/$path")
@@ -58,7 +61,12 @@ suspend fun loadFoundationKeyboard(imeController: ImeController, storage: Storag
         displays = listOf("flex://org.florisboard.k3.foundation/displays-implied.xml"),
         keys = listOf("flex://org.florisboard.k3.foundation/keys-implied.xml"),
     )
-    val file = loadAssetFile("keyboard/qwertz.xml")
+    val fileName = when (layout) {
+        "tr" -> "keyboard/turkish.xml"
+        "en" -> "keyboard/english.xml"
+        else -> "keyboard/arabic.xml"
+    }
+    val file = loadAssetFile(fileName)
     val result = file.compileToModel(importResolver, impliedImports)
     for (report in result.reports) {
         flogError { report.cause?.stackTraceToString() ?: "" }
