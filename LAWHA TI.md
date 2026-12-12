@@ -40,3 +40,5 @@ GitHub Actions (upstream `android.yml`) builds `assembleDebug` on every push
 to `main` and uploads the `app-debug.apk` artifact:
 repo → Actions → latest run → Artifacts → download → install `app-debug.apk`
 (debug build, installs alongside a release FlorisBoard).
+
+CI enabled on this fork 2026-12-12; this commit triggers the first build.
