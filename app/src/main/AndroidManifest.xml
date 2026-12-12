@@ -8,6 +8,15 @@
     <!-- Permission needed to create notifications on devices running Android 13+ -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
+    <!-- «لوحتي» AI features: INTERNET is used ONLY when the user explicitly
+         invokes a Gemini action (translate/chat/improve/correct/voice) with
+         their own API key. No telemetry, no bundled key. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- «لوحتي» voice input: recorded only while the user records, sent to
+         Gemini for transcription when they stop, never stored. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
     <!-- Android 11+ only: Define that FlorisBoard requests to see all apps that
           ship with an IME or Spell Check service. This is used to guide the user
           in the Settings Ui why FlorisBoard may not be working.

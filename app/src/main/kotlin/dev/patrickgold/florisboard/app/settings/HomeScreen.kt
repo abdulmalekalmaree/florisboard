@@ -18,6 +18,7 @@ package dev.patrickgold.florisboard.app.settings
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.SentimentSatisfiedAlt
@@ -127,15 +128,22 @@ fun HomeScreen() {
             }
 
             SegmentedListColumn {
-                val count = 2
+                val count = 3
                 Preference(
                     shapes = ListItemDefaults.segmentedShapes(0, count),
+                    icon = Icons.Default.AutoAwesome,
+                    title = "لوحتي — الذكاء",
+                    summary = "مفتاح Gemini، الترجمة، الشات، الصوت",
+                    onClick = { navController.navigate(Routes.Settings.Lawhati) },
+                )
+                Preference(
+                    shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Outlined.Build,
                     title = stringRes(R.string.settings__other__title),
                     onClick = { navController.navigate(Routes.Settings.Other) },
                 )
                 Preference(
-                    shapes = ListItemDefaults.segmentedShapes(1, count),
+                    shapes = ListItemDefaults.segmentedShapes(2, count),
                     icon = Icons.Outlined.Info,
                     title = stringRes(R.string.about__title),
                     onClick = { navController.navigate(Routes.Settings.About) },

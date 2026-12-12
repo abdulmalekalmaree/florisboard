@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">FlorisBoard</string>
+    <string name="app_name">لوحتي</string>
 
     <string name="key_popup__threedots_alt" comment="Content description for the three-dots icon in a key popup">Three-dot icon. If visible, indicates that more letters can be used if longer pressed.</string>
 
@@ -95,6 +95,19 @@
     <string name="quick_action__toggle_autocorrect__tooltip">Toggle autocorrect</string>
     <string name="quick_action__voice_input" comment="Please mind the limited available space for the quick action strings">Voice input</string>
     <string name="quick_action__voice_input__tooltip" comment="IME stands for Input Method Editor and is indirectly equivalent to 'keyboard'.">Open voice input provider</string>
+    <!-- «لوحتي» AI quick actions (fork addition, Arabic by design) -->
+    <string name="quick_action__lawhati_translate">🌍 ترجمة</string>
+    <string name="quick_action__lawhati_translate__tooltip">ترجمة عربي ⇄ تركي بالذكاء</string>
+    <string name="quick_action__lawhati_chat">💬 شات ذكاء</string>
+    <string name="quick_action__lawhati_chat__tooltip">محادثة مع Gemini داخل اللوحة</string>
+    <string name="quick_action__lawhati_improve">✨ تحسين</string>
+    <string name="quick_action__lawhati_improve__tooltip">تحسين صياغة النص بالذكاء</string>
+    <string name="quick_action__lawhati_correct">🪄 تصحيح</string>
+    <string name="quick_action__lawhati_correct__tooltip">تصحيح الجملة بالذكاء</string>
+    <string name="quick_action__lawhati_voice">🎤 صوت</string>
+    <string name="quick_action__lawhati_voice__tooltip">التعرف الصوتي بالذكاء</string>
+    <string name="quick_action__lawhati_switch_layout">🌐 اللغة</string>
+    <string name="quick_action__lawhati_switch_layout__tooltip">تبديل لغة اللوحة عربي/تركي/إنجليزي</string>
     <string name="quick_action__floating_window_mode" comment="Please mind the limited available space for the quick action strings">Floating</string>
     <string name="quick_action__floating_window_mode__tooltip">Toggle floating keyboard window mode</string>
     <string name="quick_action__one_handed_mode" comment="Please mind the limited available space for the quick action strings">One-handed</string>

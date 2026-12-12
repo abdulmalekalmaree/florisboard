@@ -516,6 +516,47 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
     }
 
+    // «لوحتي» AI features (fork addition): the user's own Gemini key/model.
+    // The key is stored only in the app-private preference store, is never
+    // bundled, logged or sent anywhere except Google's Gemini endpoint, and
+    // only when the user explicitly invokes an AI action.
+    val lawhati = Lawhati()
+    inner class Lawhati {
+        val geminiApiKey = string(
+            key = "lawhati__gemini_api_key",
+            default = "",
+        )
+        val geminiModel = string(
+            key = "lawhati__gemini_model",
+            default = "gemini-3.8-flash",
+        )
+        // 🪄 AI correction: DEFAULT OFF. When on, each finished sentence is
+        // sent to Gemini for grammar correction and previewed before replacing.
+        val aiCorrectEnabled = boolean(
+            key = "lawhati__ai_correct_enabled",
+            default = false,
+        )
+        // Active keyboard layout of the fork: "ar" (default), "tr" or "en".
+        val keyboardLayout = string(
+            key = "lawhati__keyboard_layout",
+            default = "ar",
+        )
+        val translateFrom = string(
+            key = "lawhati__translate_from",
+            default = "ar",
+        )
+        val translateTo = string(
+            key = "lawhati__translate_to",
+            default = "tr",
+        )
+        // One-time disclosure that AI actions send the involved text/audio to
+        // Gemini with the user's own key.
+        val aiDisclosureSeen = boolean(
+            key = "lawhati__ai_disclosure_seen",
+            default = false,
+        )
+    }
+
     val localization = Localization()
     inner class Localization {
         val displayLanguageNamesIn = enum(

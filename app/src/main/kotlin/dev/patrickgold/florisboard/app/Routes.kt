@@ -74,6 +74,7 @@ import dev.patrickgold.florisboard.app.settings.theme.ThemeSelectionScreen
 import dev.patrickgold.florisboard.app.settings.theme.ThemeSelectionScreenAction
 import dev.patrickgold.florisboard.app.settings.typing.TypingScreen
 import dev.patrickgold.florisboard.app.setup.SetupScreen
+import dev.patrickgold.florisboard.lawhati.LawhatiSettingsScreen
 import dev.patrickgold.florisboard.ime.extension.ExtensionType
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
@@ -175,6 +176,10 @@ object Routes {
         @Serializable
         @Deeplink("settings/media")
         object Media
+
+        @Serializable
+        @Deeplink("settings/lawhati")
+        object Lawhati
 
         @Serializable
         @Deeplink("settings/other")
@@ -320,6 +325,8 @@ object Routes {
             composableWithDeepLink(Settings.Clipboard::class) { ClipboardScreen() }
 
             composableWithDeepLink(Settings.Media::class) { MediaScreen() }
+
+            composableWithDeepLink(Settings.Lawhati::class) { LawhatiSettingsScreen() }
 
             composableWithDeepLink(Settings.Other::class) { OtherScreen() }
             composableWithDeepLink(Settings.PhysicalKeyboard::class) { PhysicalKeyboardScreen() }
